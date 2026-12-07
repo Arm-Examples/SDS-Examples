@@ -1,0 +1,11 @@
+sds:
+  name: ML output
+  description: Classification results
+  sample-frequency: 4.0
+  content:
+    - value: helloworld
+      type:  float
+    - value: noise
+      type:  float
+    - value: unknown
+      type:  float

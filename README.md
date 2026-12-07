@@ -4,6 +4,7 @@
 [![Test_Alif_E7](https://img.shields.io/github/actions/workflow/status/Arm-Examples/SDS-Examples/Test_Alif_E7.yml?logo=arm&logoColor=0091bd&label=Test%20Alif%20AppKit-E7%20example)](https://github.com/Arm-Examples/SDS-Examples/tree/main/.github/workflows/Test_Alif_E7.yml)
 [![Test_Alif_E8](https://img.shields.io/github/actions/workflow/status/Arm-Examples/SDS-Examples/Test_Alif_E8.yml?logo=arm&logoColor=0091bd&label=Test%20Alif%20DevKit-E8%20example)](https://github.com/Arm-Examples/SDS-Examples/tree/main/.github/workflows/Test_Alif_E8.yml)
 [![Test_ST_KeywordSpotting](https://img.shields.io/github/actions/workflow/status/Arm-Examples/SDS-Examples/Test_ST_KeywordSpotting.yml?logo=arm&logoColor=0091bd&label=Test%20ST%20Keyword%20Spotting)](https://github.com/Arm-Examples/SDS-Examples/tree/main/.github/workflows/Test_ST_KeywordSpotting.yml)
+[![Test_ST_KeywordSpotting_RTT](https://img.shields.io/github/actions/workflow/status/Arm-Examples/SDS-Examples/Test_ST_KeywordSpotting_RTT.yml?logo=arm&logoColor=0091bd&label=Test%20ST%20Keyword%20Spotting%20RTT)](https://github.com/Arm-Examples/SDS-Examples/tree/main/.github/workflows/Test_ST_KeywordSpotting_RTT.yml)
 [![Test_ST_MotionRecognition](https://img.shields.io/github/actions/workflow/status/Arm-Examples/SDS-Examples/Test_ST_MotionRecognition.yml?logo=arm&logoColor=0091bd&label=Test%20ST%20Motion%20Recognition)](https://github.com/Arm-Examples/SDS-Examples/tree/main/.github/workflows/Test_ST_MotionRecognition.yml)
 
 # SDS-Examples
@@ -41,33 +42,11 @@ Run a Blinky example for the related board first to verify tool installation.
 | [Alif/DevKit-E8_ETH](./Alif/DevKit-E8_ETH/README.md)                   | SDS connecting via Ethernet to [Alif DevKit-E8 board](https://www.keil.arm.com/boards/alif-semiconductor-devkit-e8-a1-c8b9599/features/). |
 | [ST/B-U585I-IOT02A/MotionRecognition](./ST/B-U585I-IOT02A/MotionRecognition/README.md) | SDS connecting via USB to  [STMicroelectronics B-U585I-IOT02A board](https://www.keil.arm.com/boards/stmicroelectronics-b-u585i-iot02a-revc-c3bc599/features/). Implements motion recognition algorithm with sensor interface.  |
 | [ST/B-U585I-IOT02A/KeywordSpotting](./ST/B-U585I-IOT02A/KeywordSpotting/README.md)     | SDS connection via USB to [STMicroelectronics B-U585I-IOT02A board](https://www.keil.arm.com/boards/stmicroelectronics-b-u585i-iot02a-revc-c3bc599/features/). Implements keyword spotting algorithm with audio interface.  |
+| [ST/B-U585I-IOT02A/KeywordSpotting_RTT](./ST/B-U585I-IOT02A/KeywordSpotting_RTT/README.md)| SDS connection via RTT to [STMicroelectronics B-U585I-IOT02A board](https://www.keil.arm.com/boards/stmicroelectronics-b-u585i-iot02a-revc-c3bc599/features/). Implements keyword spotting algorithm with audio interface.  |
 | [SDS-STM32N6](https://github.com/arm-examples/SDS-STM32N6)              | SDS connecting via USB to [STM32N6570-DK board](https://www.keil.arm.com/boards/stmicroelectronics-stm32n6570-dk-revc-f2017e0/guide/) |
 
 > [!TIP]
-> Each example is self-contained in a directory. The tool configuration and CI workflows are in separate directories listed below.
-
-| More                                                 | Description   |
-|---                                                         |---            |
-| [Alif/AppKit-E7_USB](https://github.com/arm-examples/SDS-STM32N6)                   | SDS connecting via USB to [Alif AppKit-E7 board](https://www.keil.arm.com/boards/alif-semiconductor-appkit-e7-aiml-d1-34b5d51/guide/). |
-| [Alif/DevKit-E8_ETH](./Alif/DevKit-E8_ETH/README.md)                   | SDS connecting via Ethernet to [Alif DevKit-E8 board](https://www.keil.arm.com/boards/alif-semiconductor-devkit-e8-a1-c8b9599/features/). |
-| [ST/B-U585I-IOT02A/MotionRecognition](./ST/B-U585I-IOT02A/MotionRecognition/README.md) | SDS connecting via USB to  [STMicroelectronics B-U585I-IOT02A board](https://www.keil.arm.com/boards/stmicroelectronics-b-u585i-iot02a-revc-c3bc599/features/). Implements motion recognition algorithm with sensor interface.  |
-| [ST/B-U585I-IOT02A/KeywordSpotting](./ST/B-U585I-IOT02A/KeywordSpotting/README.md)     | SDS connection via USB to [STMicroelectronics B-U585I-IOT02A board](https://www.keil.arm.com/boards/stmicroelectronics-b-u585i-iot02a-revc-c3bc599/features/). Implements keyword spotting algorithm with audio interface.  |
-
-## Tool and CI Directory Structure
-
-| File/Directory                            | Content |
-|---                                        |--- |
-| [vcpkg-configuration.json](vcpkg-configuration.json) | Setup for development tools on desktop. |
-| [.ci](./.ci)                              | Files that are related to the Continuous Integration (CI) tests. |
-| [.github/workflows](./.github/workflows)  | GitHub Actions scripts for build and execution tests. |
-
-<!--
-## Webinar
-
-The following webinar shows how to use the SDS framework and the examples in this repository:
-
-[![Watch the video](SDS_preview.png)](https://armkeil.blob.core.windows.net/developer/Files/videos/KeilStudio/20250916_SDS_Webinar.mp4)
--->
+> Each example is self-contained in a directory.
 
 ## Continuous Integration (CI)
 
@@ -81,6 +60,7 @@ Refer to [Understanding GitHub Actions](https://docs.github.com/en/actions/get-s
 | [Test_Alif_E7](./.github/workflows/Test_Alif_E7.yml)                           | Build the binary for an object detection algorithm and execute a regression test using an FVP model. Compare the original SDS recording with the newly generated recording produced during the simulator run. Store the build outputs and SDS recordings as workflow artifacts.  |
 | [Test_Alif_E8](./.github/workflows/Test_Alif_E8.yml)                           | Build the binary for an object detection algorithm and execute a regression test using an FVP model. Compare the original SDS recording with the newly generated recording produced during the simulator run. Store the build outputs and SDS recordings as workflow artifacts.  |
 | [Test_ST_KeywordSpotting](./.github/workflows/Test_ST_KeywordSpotting.yml)     | Build the binary for a keyword spotting algorithm and execute a regression test using an FVP model. Compare the original SDS recording with the newly generated recording produced during the simulator run. Store the build outputs and SDS recordings as workflow artifacts.   |
+| [Test_ST_KeywordSpotting_RTT](./.github/workflows/Test_ST_KeywordSpotting_RTT.yml) | Build the binary for a keyword spotting algorithm and execute a regression test using an FVP model. Compare the original SDS recording with the newly generated recording produced during the simulator run. Store the build outputs and SDS recordings as workflow artifacts.   |
 | [Test_ST_MotionRecognition](./.github/workflows/Test_ST_MotionRecognition.yml) | Build the binary for a motion recognition algorithm and execute a regression test using an FVP model. Compare the original SDS recording with the newly generated recording produced during the simulator run. Store the build outputs and SDS recordings as workflow artifacts. |
 
 ## Related
