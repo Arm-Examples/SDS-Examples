@@ -1,0 +1,78 @@
+solution:
+  description: SDS recorder/player reference example
+  created-for: CMSIS-Toolbox@2.12.0
+  cdefault:
+
+  # List of tested compilers that can be selected
+  select-compiler:
+    - compiler: AC6
+    - compiler: GCC
+    - compiler: IAR
+
+  compiler: AC6 # select compiler for solution
+
+  # This is a CMSIS-Toolbox Reference Application that requires a compatible board layer
+  # Refer to https://open-cmsis-pack.github.io/cmsis-toolbox/ReferenceApplications/ for more information
+
+  packs:
+    - pack: ARM::SDS@^3.1.0-0
+    - pack: Keil::B-U585I-IOT02A_BSP
+    - pack: Keil::STM32U5xx_DFP
+    - pack: ARM::V2M_MPS3_SSE_300_BSP@^1.5.0
+
+  # List different hardware targets that are used to deploy the solution.
+  target-types:
+    - type: B-U585I-IOT02A
+      device: STM32U585AIIx
+      board: B-U585I-IOT02A:Rev.C
+      variables:
+        - Board-Layer: $SolutionDir()$/Board/B-U585I-IOT02A/Board.clayer.yml
+        - SDSIO-Layer: $SolutionDir()$/sdsio/rtt/sdsio_rtt.clayer.yml
+      target-set:
+        - set:
+          debugger:
+            name: ST-Link@pyOCD
+            port: 3333
+            protocol: swd
+            clock: 10000000
+            rtt:
+              - channel:
+                  - number: 1 # must match SDSIO_RTT_CHANNEL in sdsio_client_rtt_config.h
+                    mode: server
+                    port: 5100 # any free TCP port on localhost
+          images:
+            - project-context: AlgorithmTest.Debug
+
+    - type: SSE-300
+      board: V2M-MPS3-SSE-300-FVP
+      device: SSE-300-MPS3
+      define:
+        - SIMULATOR
+      variables:
+        - Board-Layer: $SolutionDir()$/Board/Corstone-300/Board.clayer.yml
+        - SDSIO-Layer: $SolutionDir()$/sdsio/fvp/sdsio_fvp.clayer.yml
+      target-set:
+        - set:
+          debugger:
+            name: Arm-FVP
+            model: FVP_Corstone_SSE-300
+            config-file: Board/Corstone-300/fvp_config.txt
+          images:
+            - project-context: AlgorithmTest.Debug
+
+  # List of different build configurations.
+  build-types:
+    - type: Debug
+      debug: on
+      optimize: debug
+
+    - type: Release
+      debug: off
+      optimize: balanced
+      define:
+        - SDS_STDIO: 0
+
+  # List related projects.
+  projects:
+    - project: algorithm/AlgorithmTest.cproject.yml
+    - project: datatest/DataTest.cproject.yml
