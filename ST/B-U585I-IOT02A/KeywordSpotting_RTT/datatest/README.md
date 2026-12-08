@@ -96,14 +96,14 @@ The [SDS-Check](https://arm-software.github.io/SDS-Framework/main/utilities.html
 ```bash
 >sds-check -i Test_In.0.sds
 File Name         : Test_In.0.sds
-File Size         : 370.476 bytes
-Number of Records : 369
-Recording Time    : 3.679 ms
+File Size         : 993.960 bytes
+Number of Records : 990
+Recording Time    : 10 s
 Recording Interval: 10 ms
-Data Size         : 367.524 bytes
+Data Size         : 986.040 bytes
 Block Size        : 996 bytes
 Data Rate         : 99.600 byte/s
-Max Jitter        : 1 ms, in record 1
+Jitter            : Not detected
 Validation passed
 ```
 
