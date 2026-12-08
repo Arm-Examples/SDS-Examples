@@ -30,11 +30,12 @@ jobs:
       fail-fast: false
       matrix:
         config: 
-          [ # example directory,                          toolchain
-            { dir: ./Alif/AppKit-E7_USB,                  toolchain: AC6, },
-            { dir: ./Alif/DevKit-E8_ETH,                  toolchain: AC6, },
-            { dir: ./ST/B-U585I-IOT02A/KeywordSpotting,   toolchain: AC6, },
-            { dir: ./ST/B-U585I-IOT02A/MotionRecognition, toolchain: AC6, }
+          [ # example directory,                            toolchain
+            { dir: ./Alif/AppKit-E7_USB,                    toolchain: AC6, },
+            { dir: ./Alif/DevKit-E8_ETH,                    toolchain: AC6, },
+            { dir: ./ST/B-U585I-IOT02A/KeywordSpotting,     toolchain: AC6, },
+            { dir: ./ST/B-U585I-IOT02A/KeywordSpotting_RTT, toolchain: AC6, },
+            { dir: ./ST/B-U585I-IOT02A/MotionRecognition,   toolchain: AC6, }
           ]
 
     steps:
